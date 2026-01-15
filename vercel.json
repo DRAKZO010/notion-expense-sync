@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "src/server.js", "use": "@vercel/node" },
+    { "src": "web/next.config.mjs", "use": "@vercel/next" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/src/server.js" },
+    { "src": "/(.*)", "dest": "/web/$1" }
+  ]
+}
